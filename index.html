@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lamps Trimmed</title>
+<meta name="description" content="Scripture in its context, beside what is verifiably happening in the world. We watch the season. We never set dates.">
+<meta property="og:title" content="Lamps Trimmed">
+<meta property="og:description" content="Scripture in its context, beside what is verifiably happening in the world. We watch the season. We never set dates.">
+<meta property="og:image" content="https://lampstrimmed.com/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1526">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Fell;src:url(fonts/im-fell-double-pica-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(fonts/im-fell-double-pica-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");font-display:swap}
+:root{--ground:#0E1526;--panel:#141D33;--line:#2A3650;--text:#F3EFE6;--muted:#C4BEB0;--dim:#9A948A;--gold:#D9A441;--blue:#8FB4E6;--gray:#B5B5B5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--text);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#0E1526;padding:8px 12px;border-radius:6px;z-index:20}
+.skip:focus{left:8px}
+header{position:sticky;top:0;z-index:10;background:rgba(14,21,38,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand .t{font-family:Fell,Georgia,serif;font-size:24px;font-weight:700;line-height:1}
+.brand .s{font-size:13px;color:var(--gold);font-weight:600}
+.test{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#0E1526;background:var(--gold);padding:4px 8px;border-radius:4px;font-weight:700}
+nav{display:flex;gap:2px;padding:0 10px 8px;max-width:760px;margin:0 auto}
+nav a{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:9px 4px;border-radius:8px;border:1px solid transparent}
+nav a.on{color:var(--text);border-color:var(--line);background:var(--panel)}
+main{max-width:760px;margin:0 auto;padding:18px 18px 70px}
+h1{font-family:Fell,Georgia,serif;font-weight:600;font-size:34px;line-height:1.1;margin:0 0 10px}
+h2{font-family:Fell,Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin:26px 0 10px}
+h3{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin:22px 0 8px}
+p{line-height:1.6;margin:0 0 12px}
+.muted{color:var(--muted)}.dim{color:var(--dim);font-size:14px}
+.verse{font-family:Fell,Georgia,serif;font-size:22px;line-height:1.4;margin:0 0 6px}
+.verse .n{color:var(--gold);font-size:13px;font-family:Figtree,sans-serif;font-weight:600;vertical-align:super;margin-right:3px}
+.ref{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:14px;font-style:italic}
+.ref a{text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.rule{height:1px;background:var(--line);margin:16px 0}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:10px;border:2px solid;font-weight:700;font-size:13px;line-height:1;white-space:nowrap}
+.badge small{font-weight:500;font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+.A{color:var(--gold);border-color:var(--gold)}.B{color:var(--blue);border-color:var(--blue)}.C{color:var(--gray);border-color:var(--gray)}.S{color:var(--muted);border-color:var(--line)}
+.row{display:flex;gap:14px;align-items:flex-start}
+ol,ul{padding-left:20px;line-height:1.6}
+.list a{display:block;color:var(--text);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.list a small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.tag{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.block{border-left:3px solid var(--line);padding:4px 14px;margin:14px 0}
+.block.scripture{border-color:var(--gold)}.block.position{border-color:#B98CFF}.block.application{border-color:#7FC8A9}.block.challenge{border-color:#E08A8A}
+.block .tag{display:block;margin-bottom:6px}
+select,button,input,textarea{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px}
+button.primary{background:var(--gold);color:#0E1526;border-color:var(--gold);font-weight:700;cursor:pointer}
+button.ghost{cursor:pointer}
+.sel{display:flex;gap:8px;margin:10px 0 18px}.sel select{flex:1}
+.v{display:flex;gap:10px;line-height:1.6;margin:0 0 8px;scroll-margin-top:120px}
+.v b{color:var(--gold);font-weight:600;min-width:26px;font-size:13px;padding-top:4px}
+.v.hl{background:rgba(217,164,65,.12);border-radius:6px;padding:4px 6px;margin-left:-6px}
+.foot{color:var(--dim);font-size:13px;line-height:1.5;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+.center{text-align:center}
+.big{font-size:17px;line-height:1.65}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+.src a{overflow-wrap:anywhere}
+.hero{margin:-18px -18px 18px;position:relative}
+.hero img{display:block;width:100%;height:auto;max-height:42vh;object-fit:cover;object-position:center 70%}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(14,21,38,0),rgba(14,21,38,1))}
+@media(min-width:760px){.hero{margin:-18px 0 18px}.hero img{border-radius:14px}}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.cta a{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;min-height:44px}
+.cta a.gold{background:var(--gold);color:#0E1526}.cta a.line{border:1px solid var(--line);color:var(--text)}
+form{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+form input,form textarea{width:100%}
+.ok{color:#7FC8A9;font-weight:600}
+.status{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:6px 0 14px}
+.status span{border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.share{display:flex;gap:8px;margin:18px 0}
+.hp{position:absolute;left:-9999px}
+.meetbtn{position:fixed;right:14px;bottom:14px;z-index:15;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0E1526;text-decoration:none;font-weight:700;font-size:15px;padding:12px 18px;min-height:48px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.meetbtn[hidden]{display:none}
+.next li{margin:0 0 10px;font-size:17px}
+h1.purpose{font-size:30px;line-height:1.15}
+
+/* ---- redesign ---- */
+:root{--ground:#0B1222;--line:#26324C;--gold:#E0AC4B;--blue:#9CC0EE;--bar:62px}
+html,body{font-size:17px}
+h1,h2,h3{font-weight:400;text-transform:none;letter-spacing:0;color:var(--text);font-family:Fell,Georgia,serif}
+h1{font-size:40px;line-height:1.08}h2{font-size:30px;margin:44px 0 12px}h3{font-size:25px;line-height:1.2;margin:40px 0 10px}
+.tag{font-size:15px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
+.dim,.foot,.list a small,.status{font-size:15px;color:#B0AA9D}
+header{background:var(--ground);border:0;backdrop-filter:none}
+.bar{padding:10px 18px;height:72px;max-width:1080px}
+.brand .t{font-size:25px;font-weight:400}.brand br{display:none}.brand .t,.brand .s{display:block}.brand .s{font-size:14px;font-weight:500;margin-top:3px;white-space:nowrap}
+.meetbtn{position:static;box-shadow:none;background:none;color:var(--gold);border:1.5px solid var(--gold);padding:0 16px;min-height:44px;font-size:16px;font-weight:600;white-space:nowrap}
+.test{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:none;padding:0 6px env(safe-area-inset-bottom);background:var(--ground);border-top:1px solid var(--line)}
+nav a{display:flex;align-items:center;justify-content:center;height:var(--bar);padding:0;font-size:16px;font-weight:500;border:0;border-radius:0;box-shadow:none}
+nav a.on{background:none;color:var(--gold);box-shadow:inset 0 2px var(--gold)}
+main{max-width:660px;padding:18px 22px calc(var(--bar) + 40px);outline:0}
+.verse{font-size:25px;line-height:1.36}
+.verse .n{font-size:14px}
+.ref{font-style:normal;font-size:16px;margin:0}
+.block,.block.scripture,.block.position,.block.application,.block.challenge{border:0;padding:0;margin:26px 0}
+.foot{border:0;margin-top:72px;line-height:1.7}
+.foot a{color:inherit}
+@media(max-width:480px){.brand svg{display:none}.meetbtn{padding:0 12px}.bar{padding-left:22px}}
+/* home */
+.home .hero{margin:-18px calc(50% - 50vw) 0;height:calc(100svh - 72px - var(--bar));min-height:560px;max-height:920px;display:flex;align-items:flex-end;overflow:hidden}
+.home .hero img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:29% 40%;border-radius:0;top:-17%}
+.home .hero::after{inset:auto 0 0;height:58%;background:linear-gradient(180deg,rgba(11,18,34,0),rgba(11,18,34,.86) 52%,var(--ground))}
+.home .hero div{position:relative;z-index:1;width:100%;max-width:660px;margin:0 auto;padding:0 22px 22px}
+.home h1{font-size:clamp(34px,9.4vw,56px);line-height:1.06;margin:0 0 14px;text-wrap:balance}
+.home .hero p{font-size:19px;line-height:1.45;margin:0;color:var(--text);text-wrap:pretty}
+.home section{margin-top:76px}
+.home section>h2{font-size:34px;margin:0 0 18px;text-wrap:balance}
+.home .call .verse{font-size:31px;line-height:1.26;text-wrap:pretty}
+.home .lead{font-size:20px;line-height:1.55;margin:44px 0 24px}
+.home .go a{display:flex;justify-content:space-between;align-items:center;min-height:60px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;font-size:18px;font-weight:600}
+.home .go a:first-child{border-top:1px solid var(--line)}
+.home .go svg{flex:none;color:var(--gold)}
+.home .fact{background:#13203A;margin:32px calc(50% - 50vw);padding:34px max(22px,calc(50vw - 308px)) 32px}
+.home .fact time{display:block;font-family:Fell,Georgia,serif;font-size:clamp(46px,13.2vw,76px);line-height:1;color:var(--blue);margin-bottom:12px}
+.home .fact p{font-size:20px;line-height:1.45;margin:0 0 10px}.home .fact .dim{font-size:15px;margin:0}
+.home details{margin:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.home summary{cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:17px;color:var(--text);list-style:none}
+.home summary::-webkit-details-marker{display:none}
+.home summary::after{content:"+";font-size:26px;font-weight:300;color:var(--gold)}.home details[open] summary::after{content:"\2212"}
+.home details>*:last-child{padding-bottom:20px}
+@media(min-width:900px){
+ nav{position:absolute;top:0;bottom:auto;left:auto;right:calc(max(0px,50vw - 540px) + 200px);border:0;background:none;gap:26px;height:72px;padding:0}
+ nav a{height:72px;flex:none}nav a.on{box-shadow:none}
+ main{padding-bottom:60px}
+ .home .hero{height:calc(100svh - 72px)}
+ .home .hero img{left:auto;right:0;top:0;width:64%;object-position:30% 58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+ .home .hero::after{height:26%}.home .hero{align-items:center}
+ .home .hero div{max-width:1080px;padding-bottom:40px}.home h1{max-width:520px}.home .hero p{max-width:430px}
+ .home section{margin-top:110px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .home .hero img{animation:dawn 1.8s ease-out both}@keyframes dawn{from{filter:brightness(.25)}to{filter:none}}
+}
+
+/* ---- all pages ---- */
+.home .hero a.gold{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;margin-top:20px;border-radius:999px;background:var(--gold);color:#0B1222;font-size:19px;font-weight:700;text-decoration:none}
+.home .hero::after{height:66%}
+.meetbtn{transition:opacity .2s}.athero .meetbtn{opacity:0;visibility:hidden}
+body.light{--ground:#ECEBE4;--panel:#F7F6F1;--line:#C2C2B7;--text:#101B33;--muted:#3A4356;--dim:#4C5464;--gold:#7E5208;--blue:#1F4E8C;background:var(--ground);color:var(--text)}
+html:has(body.light){background:#ECEBE4}
+body.light .dim,body.light .foot,body.light .list a small,body.light .status{color:var(--dim)}
+body.light header{background:#0B1222}body.light .brand{color:#F3EFE6}body.light .brand .s,body.light .meetbtn{color:#E0AC4B}body.light .meetbtn{border-color:#E0AC4B}
+@media(min-width:900px){body.light nav a{color:#C4BEB0}body.light nav a.on{color:#E0AC4B}}
+main>h1,main>.dim+h1{font-size:clamp(38px,10vw,54px);margin:22px 0 16px;text-wrap:balance}
+.back{display:inline-flex;align-items:center;min-height:44px;gap:6px;color:var(--gold);text-decoration:none;font-weight:600;font-size:16px}
+.back+h1{margin-top:4px!important}
+.list{border-top:1px solid var(--line);margin:22px 0}
+.list a{padding:17px 0}.list strong{display:block;font-family:Fell,Georgia,serif;font-weight:400;font-size:24px;line-height:1.2}
+.list a small{margin-top:5px;line-height:1.45}
+.card{background:none;border:0;border-radius:0;padding:0;margin:26px 0}
+.big,main p{font-size:18px;line-height:1.62}main p.dim{font-size:16px}main p.verse{font-size:25px;line-height:1.36}.home .hero p{font-size:19px;line-height:1.45}
+.home main p{}
+ol li{font-size:18px;margin-bottom:12px}
+.tag{color:var(--text);font-size:17px}.block .tag{margin-bottom:4px}
+.status{display:block}.status span{border:0;padding:0;border-radius:0;display:block}
+ol li::marker{color:var(--blue);font-weight:600}
+.tense{color:var(--blue);font-weight:600;font-size:18px;margin:0 0 4px}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px 0}
+summary{cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:17px!important;color:var(--text)!important;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;font-weight:300;color:var(--gold)}details[open]>summary::after{content:"\2212"}
+details+details{margin-top:-23px}
+.v{gap:12px;margin:0 0 12px}.v span{font-family:Fell,Georgia,serif;font-size:24px;line-height:1.38}.v b{font-size:15px;padding-top:8px;min-width:24px;text-align:right}
+.v.hl{margin-left:-8px;margin-right:-8px;padding:8px}
+select,button,input,textarea{min-height:50px;border-radius:6px;font-size:17px}
+.sel{align-items:stretch}.tools{display:flex;justify-content:space-between;align-items:center}
+.tone{background:none;border:0;color:var(--gold);font-weight:600;font-size:16px;padding:0;min-height:44px;cursor:pointer}
+body.light button.primary,body.light .cta a.gold{background:#0B1222;color:#fff;border-color:#0B1222}
+.cta a{display:inline-flex;align-items:center;border-radius:999px;min-height:52px;padding:0 24px}
+main p.word{font-size:16px;line-height:1.5;color:var(--muted);margin:12px 0 0}.v+p.word{margin:0 0 16px 36px}
+.center{text-align:left}
+@media(min-width:900px){.home .hero::after{height:26%}}
+@media(max-width:899px) and (max-height:760px){.home .hero{min-height:0}.home h1{font-size:30px;margin-bottom:10px}.home .hero p{font-size:17px;line-height:1.4}.home .hero a.gold{margin-top:14px;min-height:50px}.home .hero div{padding-bottom:16px}.home .hero img{top:-30%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home" aria-label="Lamps Trimmed home">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-1 2.5-3 4-3 6.5a3 3 0 0 0 6 0C15 7 13 5.5 12 3z"/><path d="M7 14h10l-1 4H8l-1-4z"/><path d="M9 18v2h6v-2"/></svg>
+      <span><span class="t">Lamps Trimmed</span><br><span class="s">&ldquo;Be ye also ready.&rdquo; - Matthew 24:44</span></span>
+    </a>
+    <span id="testbadge" class="test" hidden>Test</span>
+    <a id="meetbtn" class="meetbtn" href="#meet">Meet Jesus</a>
+  </div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#today">Today</a><a href="#watch">Watch</a><a href="#study">Study</a><a href="#bible">Bible</a><a href="#about">About</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><div class="empty">Loading</div></main>
+
+<script>
+const SB = { url: "https://mnswgrxctbzxopsuchtl.supabase.co", key: "sb_publishable_NgfqMD9GTkylw4FF9oywLg_8nXwOO_a" };
+const BOOKS_CACHE = {};
+let SETTINGS = {};
+
+async function q(path){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+  try{
+    const r = await fetch(SB.url + "/rest/v1/" + path, { headers: { apikey: SB.key, Authorization: "Bearer " + SB.key }, signal: ctl.signal });
+    if(!r.ok) throw new Error("We could not reach the database just now.");
+    return r.json();
+  } finally { clearTimeout(t); }
+}
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function safeUrl(u){ return /^https?:\/\//i.test(u||"") ? u : "#"; }
+function s(k){ return SETTINGS[k] ?? ""; }
+
+// ---------- scripture ----------
+async function getBooks(){
+  if(!BOOKS_CACHE.list) BOOKS_CACHE.list = await q("books?order=id&select=id,name,testament,chapters");
+  return BOOKS_CACHE.list;
+}
+function parseRef(ref){
+  ref = ref.trim();
+  const books = BOOKS_CACHE.list || [];
+  let m = ref.match(/^([1-3]?\s?[A-Za-z ]+?)\s(\d+)(?::(\d+))?(?:-(?:(\d+):)?(\d+))?$/);
+  if(!m) return null;
+  const b = books.find(x => x.name.toLowerCase() === m[1].trim().toLowerCase()); if(!b) return null;
+  const c1 = +m[2], v1 = m[3] ? +m[3] : 1;
+  let c2 = c1, v2 = m[3] ? +m[3] : 999;
+  if(m[5] && m[4]){ c2 = +m[4]; v2 = +m[5]; }
+  else if(m[5]){ if(m[3]) v2 = +m[5]; else { c2 = +m[5]; v2 = 999; } }
+  return { book: b, c1, v1, c2, v2, label: ref };
+}
+async function verses(ref){
+  await getBooks();
+  const p = parseRef(ref); if(!p) return { p:null, vs:[] };
+  let vs;
+  if(p.c1 === p.c2) vs = await q(`verses?translation=eq.KJV&book_id=eq.${p.book.id}&chapter=eq.${p.c1}&verse=gte.${p.v1}&verse=lte.${p.v2}&order=verse&select=chapter,verse,text`);
+  else vs = await q(`verses?translation=eq.KJV&book_id=eq.${p.book.id}&chapter=gte.${p.c1}&chapter=lte.${p.c2}&order=chapter,verse&select=chapter,verse,text`).then(a => a.filter(v => !(v.chapter===p.c1 && v.verse<p.v1) && !(v.chapter===p.c2 && v.verse>p.v2)));
+  return { p, vs };
+}
+const WORDS = { "42-12-37": "In the English of the King James Bible, \u201cmeat\u201d meant food of any kind. To \u201csit down to meat\u201d is to sit down to a meal." };
+const wordNote = (b, c, v) => WORDS[`${b}-${c}-${v}`] ? `<p class="word">${WORDS[`${b}-${c}-${v}`]}</p>` : "";
+function scriptureBlock(r){
+  if(!r.p || !r.vs.length) return "";
+  const link = `#bible-${r.p.book.id}-${r.p.c1}-${r.p.v1}`;
+  const html = r.vs.map(v => `<span class="n">${v.verse}</span>${esc(v.text)} `).join("");
+  return `<div class="block scripture"><p class="verse">${html}</p><div class="ref"><a href="${link}">${esc(r.p.label)} (KJV)</a></div>${r.vs.map(v => wordNote(r.p.book.id, v.chapter, v.verse)).join("")}</div>`;
+}
+async function refLinkify(text){
+  await getBooks();
+  const names = BOOKS_CACHE.list.map(b => b.name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+  const re = new RegExp(`\\b(${names})\\s(\\d+)(?::(\\d+)(?:-\\d+(?::\\d+)?)?)?`, "g");
+  return esc(text).replace(re, (m, bn, ch, vs) => { const b = BOOKS_CACHE.list.find(x => x.name === bn); return b ? `<a href="#bible-${b.id}-${ch}-${vs||1}">${m}</a>` : m; });
+}
+async function renderBody(body){
+  const parts = body.trim().split(/\n\s*\n/);
+  const out = [];
+  for(const part of parts){
+    const t = part.trim();
+    if(t.startsWith("## ")) out.push(`<h2>${esc(t.slice(3))}</h2>`);
+    else if(t.startsWith("> ")) out.push(scriptureBlock(await verses(t.slice(2))));
+    else if(t.startsWith("POSITION:")) out.push(`<div class="block position"><span class="tag">What we teach</span><p>${await refLinkify(t.slice(9).trim())}</p></div>`);
+    else if(t.startsWith("APPLICATION:")) out.push(`<div class="block application"><span class="tag">Be ready</span><p>${await refLinkify(t.slice(12).trim())}</p></div>`);
+    else out.push(`<p class="big">${await refLinkify(t)}</p>`);
+  }
+  return out.join("");
+}
+
+function dateStr(d){ return d ? new Date(d).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"America/Chicago"}) : ""; }
+function hope(){ return `<div class="block application"><span class="tag">Be ready</span><p>${esc(s("hope_line"))} <a href="#study-watch-and-be-ready">Watch and be ready</a></p></div>`; }
+function shareBtn(title, url){
+  return `<div class="share"><button class="ghost" onclick="doShare(${JSON.stringify(title)},${JSON.stringify(url)})">Share</button><button class="ghost" onclick="copyText(${JSON.stringify(url)},this)">Copy link</button></div>`;
+}
+window.doShare = async (title, url) => { try{ if(navigator.share) await navigator.share({ title, url }); else await copyText(url); }catch(e){} };
+window.copyText = async (t, btn) => { try{ await navigator.clipboard.writeText(t); if(btn){ btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy link",1500);} }catch(e){} };
+const BASE = location.origin + location.pathname;
+const MEET1 = "Soon you will meet Jesus face to face - at your last breath or at His return.";
+const MEET2 = "You will meet Him as friend or as enemy. Do not be found wanting. Be found ready!";
+const ABOUT_US = "We set no dates. We shine a light on what has happened, what is happening and what is lining up across the world, as carefully as we can, and set the Scripture beside it in its context for you to see. Then take it to God and to His Word yourself, and let the Holy Spirit speak to you. Every fact cites its source. If we get something wrong, we say so in the open and make it right.";
+const PURPOSE = "Lamps Trimmed shows what is happening in the world next to what the Bible says will happen, and sends you to Jesus and to His Word - to see, hear and know for yourself.";
+
+// ---------- views ----------
+async function home(){
+  const [fig, v36, brand, parable, hand] = await Promise.all([verses("Matthew 24:32-34"), verses("Matthew 24:36"), verses(s("brand_verse_ref")), verses("Matthew 25:1-13"), verses("Mark 1:15")]);
+  const arrow = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg>`;
+  return `<div class="home">
+  <div class="hero"><img src="hero.jpg" alt="A clay oil lamp burning on a stone wall above olive trees, with the walls of Jerusalem at dusk"><div><h1>${MEET1}</h1><p>${MEET2}</p><a class="gold" href="#meet">Meet Jesus</a></div></div>
+  <section class="call">${scriptureBlock(hand)}
+    <p class="lead">${PURPOSE}</p>
+    <div class="go"><a href="#today">See what is happening${arrow}</a><a href="#study-why-we-watch">Why we never set dates${arrow}</a></div></section>
+  <section><h2>Learn a parable of the fig tree</h2>${scriptureBlock(fig)}
+    <div class="fact"><time datetime="1948-05-14">May 14, 1948</time><p>Israel declared independence.</p><p class="dim">Source: ${esc(s("front_fact_source"))}</p></div>
+    ${scriptureBlock(v36)}
+    <div class="block position"><span class="tag">What we teach</span><p class="big">${esc(s("front_line"))}</p></div>
+    <details><summary>How others read the fig tree</summary><p class="muted">${esc(s("front_editorial_note"))}</p></details></section>
+  <section><h2>Let your lights be burning</h2>${scriptureBlock(brand)}
+    <details><summary>Read the ten virgins, Matthew 25:1-13</summary><div>${parable.vs.map(v => `<div class="v"><b>${v.verse}</b><span>${esc(v.text)}</span></div>`).join("")}</div></details></section>
+  </div>`;
+}
+
+window.sendInbox = async (e, kind) => {
+  e.preventDefault(); const f = e.target; const fd = new FormData(f);
+  const payload = { kind, email: fd.get("email") || "", body: fd.get("body") || "", item_id: fd.get("item_id") || null, website: fd.get("website") || "" };
+  const btn = f.querySelector("button"); btn.disabled = true;
+  try{
+    const r = await fetch(SB.url + "/functions/v1/inbox", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(payload) });
+    if(!r.ok) throw new Error();
+    f.querySelector("[data-ok]").hidden = false; f.querySelectorAll("input,textarea").forEach(i => i.value = "");
+  }catch(err){ alertInline(f, "That did not go through. Try again in a minute."); }
+  btn.disabled = false; return false;
+};
+function alertInline(f, msg){ let p = f.querySelector("[data-err]"); if(!p){ p = document.createElement("p"); p.setAttribute("data-err",""); p.className="dim"; f.appendChild(p);} p.textContent = msg; }
+
+async function today(){
+  const items = await q("items?status=eq.app_published&active=eq.true&expires_at=gt." + new Date().toISOString() + "&card_kind=eq.news_watch&order=graded_at.desc&limit=1&select=*,themes(id,label,card_line)");
+  const prev = await q("items?status=in.(app_published,retracted)&order=graded_at.desc&limit=8&select=id,headline,grade,graded_at,status,card_kind");
+  const others = prev.filter(p => !items.length || p.id !== items[0].id);
+  const body = items.length ? await itemView(items[0], true)
+    : `${scriptureBlock(await verses("Matthew 24:32-34"))}${scriptureBlock(await verses("Matthew 24:36"))}<div class="block"><span class="tag">What we teach</span><p>The fig tree is Israel, and it blossomed when Israel became a nation again on May 14, 1948. We believe the generation that saw it is the one Jesus was speaking of. We do not know the day or the hour. Be ready.</p></div>${scriptureBlock(await verses("Mark 13:33-37"))}<p class="muted">Nothing new has met our bar for sources and context. The Word still stands.</p><div class="list"><a href="#study-watch-and-be-ready"><strong>Watch and be ready</strong></a></div>`;
+  return `<h1>Today</h1>` + body +
+    (others.length ? `<h2>Earlier</h2><div class="list">${others.map(p => `<a href="#item-${p.id}"><strong>${esc(p.headline)}</strong><small>${dateStr(p.graded_at)}${p.status==="retracted" ? ", retracted" : ""}</small></a>`).join("")}</div>` : "");
+}
+
+async function itemPage(id){
+  const r = await q(`items?id=eq.${id}&status=in.(app_published,retracted)&select=*,themes(id,label,card_line)`);
+  if(!r.length) return `<div class="empty">That item is not available.</div>`;
+  return await itemView(r[0], true);
+}
+
+async function itemView(it, showDate){
+  const srcIds = [...new Set((it.facts||[]).flatMap(f => f.source_ids||[]))];
+  const srcs = srcIds.length ? await q(`sources?id=in.(${srcIds.join(",")})&select=id,publisher,title,canonical_url,published_at`) : [];
+  const byId = Object.fromEntries(srcs.map(x => [x.id, x]));
+  const [passage, unit, closing] = await Promise.all([verses(it.passage), it.unit_ref ? verses(it.unit_ref) : {p:null,vs:[]}, verses(it.closing_verse)]);
+  const url = BASE + "#item-" + it.id;
+  const expired = it.expires_at && new Date(it.expires_at) < new Date();
+  return `
+  ${it.status === "retracted" ? `<div class="card" style="border-color:#E08A8A"><div class="tag">Correction - ${dateStr(it.updated_at)}</div><p style="margin-top:6px">This item was retracted. ${esc(it.correction_reason||"")}</p></div>` : ""}
+  ${expired ? `<p class="dim">Past its review period. Kept as dated history.</p>` : ""}
+  <div class="status"><span>${showDate ? dateStr(it.graded_at) : ""}</span>${it.themes ? `<span><a href="#watch-${it.themes.id}">${esc(it.themes.label)}</a></span>` : ""}${it.verified_at ? `<span>Verified ${dateStr(it.verified_at)}</span>` : ""}${it.rechecked_at ? `<span>Rechecked ${dateStr(it.rechecked_at)}</span>` : ""}</div>
+  <h1>${esc(it.headline)}</h1>${it.tense ? `<p class="tense">${esc(it.tense)}</p>` : ""}
+  ${scriptureBlock(passage)}
+  ${unit.vs.length ? `<details><summary class="dim" style="cursor:pointer">Read the whole passage, ${esc(it.unit_ref)}</summary><div style="margin-top:10px">${unit.vs.map(v => `<div class="v"><b>${v.verse}</b><span>${esc(v.text)}</span></div>`).join("")}</div></details>` : ""}
+  ${it.context ? `<div class="block"><span class="tag">In context</span><p>${await refLinkify(it.context)}</p></div>` : ""}
+  <div class="block"><span class="tag">What is happening</span><ol>${(it.facts||[]).map(f => `<li>${esc(f.text)} ${[...new Set((f.source_ids||[]).map(id => byId[id] && byId[id].publisher).filter(Boolean))].map(n => `<span class="dim">[${esc(n)}]</span>`).join(" ")}</li>`).join("")}</ol></div>
+  ${it.teach ? `<div class="block position"><span class="tag">What we teach</span>${(await Promise.all(it.teach.split("\n").map(async x => `<p>${await refLinkify(x)}</p>`))).join("")}</div>` : ""}
+  ${it.challenge ? `<div class="block challenge"><span class="tag">The case against this connection</span><p>${await refLinkify(it.challenge)}</p></div>` : ""}
+  ${it.move_up ? `<div class="card"><div class="tag">What would strengthen this</div><p style="margin:6px 0 10px">${esc(it.move_up)}</p><div class="tag">What would weaken it</div><p style="margin:6px 0 0">${esc(it.move_down)}</p></div>` : ""}
+  ${it.themes && it.themes.card_line ? `<p class="dim">${esc(it.themes.card_line)}</p>` : ""}
+  ${it.application ? `<div class="block application"><span class="tag">Be ready</span><p>${esc(it.application)}</p></div>` : (it.teach ? "" : hope())}
+  <div class="center" style="margin:20px 0">${scriptureBlock(closing)}</div>
+  <h3>Sources</h3>
+  <div class="src">${srcs.map(x => `<p class="muted"><strong>${esc(x.publisher)}</strong> - <a href="${esc(safeUrl(x.canonical_url))}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.published_at ? " (" + dateStr(x.published_at) + ")" : ""}</p>`).join("")}</div>
+  ${shareBtn(it.headline, url)}
+  <details><summary class="dim" style="cursor:pointer">Report a correction on this item</summary>
+    <form onsubmit="return sendInbox(event,'correction')"><input type="hidden" name="item_id" value="${it.id}"><textarea name="body" rows="4" placeholder="What is wrong, and where can we check it?" required aria-label="Correction"></textarea><input type="email" name="email" placeholder="Your email (optional, if you want a reply)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send to the editor</button><p class="ok" data-ok hidden>Received. Thank you. It goes to the editor only.</p></form>
+  </details>`;
+}
+
+async function watch(id){
+  const themes = await q("themes?order=position&select=*");
+  if(id){
+    const t = themes.find(x => x.id === id); if(!t) return watch();
+    const items = await q(`items?theme_id=eq.${id}&status=in.(app_published,retracted)&order=graded_at.desc&select=id,headline,grade,graded_at,status`);
+    const refs = t.passage.split(";").map(x => x.trim());
+    const blocks = []; for(const r of refs){ const v = await verses(r); blocks.push(v.vs.length > 8 ? `<details><summary>Read ${esc(r)}</summary>${scriptureBlock(v)}</details>` : scriptureBlock(v)); }
+    return `<a href="#watch" class="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>What we watch</a>
+    <h1>${esc(t.label)}</h1>
+    ${t.kind === "study" ? `<p class="dim">For study only.</p>` : ""}
+    ${blocks.join("")}
+    <div class="block"><span class="tag">In context</span><p>${await refLinkify(t.context_note)}</p></div>
+    ${t.kind === "watch" ? `<div class="block"><span class="tag">What counts</span><p>${await refLinkify(t.what_counts)}</p></div>` : `<div class="block"><span class="tag">For study</span><p>${await refLinkify(t.what_counts)}</p></div>`}
+    <div class="block"><span class="tag">What does not</span><p>${await refLinkify(t.what_does_not)}</p></div>
+    ${t.stated_position ? `<div class="block position"><span class="tag">What we teach</span><p>${await refLinkify(t.stated_position)}</p></div>` : ""}
+    ${t.study_page ? `<div class="card"><div class="tag">Study notes</div><p style="margin:6px 0 0">${await refLinkify(t.study_page)}</p></div>` : ""}
+    ${t.card_line ? `<p class="dim">${esc(t.card_line)}</p>` : ""}
+    <h2>What has been logged</h2>
+    ${items.length ? `<div class="list">${items.map(i => `<a href="#item-${i.id}"><strong>${esc(i.headline)}</strong><small>${dateStr(i.graded_at)}${i.status==="retracted" ? ", retracted" : ""}</small></a>`).join("")}</div>` : `<p class="muted">No items yet under this passage.</p>`}
+    ${hope()}`;
+  }
+  const w = themes.filter(t => t.kind === "watch"), st = themes.filter(t => t.kind === "study");
+  return `<h1>What we watch</h1><p class="muted">Thirteen passages. Each one says what counts, what does not, and where this app stands. These are categories for study, not a timeline, and the number of them says nothing about when (Matthew 24:36).</p>
+  <div class="block"><span class="tag">What we teach</span><p>In Matthew 24, Jesus told His disciples the temple in Jerusalem would be torn down. Rome destroyed it in AD 70, just as He said.</p><p>But they had also asked Him for the sign of His coming and of the end of the world (Matthew 24:3). So we believe this chapter speaks of both - what happened then, and what is still ahead.</p><p>Some believe it was all fulfilled back then. Read the chapter and take it to God for yourself.</p></div>
+  <div class="list">${w.map(t => `<a href="#watch-${t.id}"><strong>${esc(t.label)}</strong><small>${esc(t.passage)}</small></a>`).join("")}</div>
+  <h2>For study only</h2>
+  <div class="list">${st.map(t => `<a href="#watch-${t.id}"><strong>${esc(t.label)}</strong><small>${esc(t.passage)}</small></a>`).join("")}</div>
+  <div class="block"><span class="tag">Rules that never bend</span><p>${esc(s("hard_blocks"))}</p></div>`;
+}
+
+async function study(slug){
+  const pages = await q("pages?section=eq.study&order=position&select=slug,title,body");
+  if(slug){
+    const p = pages.find(x => x.slug === slug); if(!p) return study();
+    return `<a href="#study" class="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>Study</a><h1>${esc(p.title)}</h1>${await renderBody(p.body)}${shareBtn(p.title, BASE + "#study-" + p.slug)}`;
+  }
+  const teach = await q("teachings?status=eq.published&order=published_at.desc&limit=5&select=id,title,passage,published_at");
+  return `<h1>Study</h1><p class="muted">The pages that hold this app up. Start with the first one.</p>
+  <div class="list">${pages.map(p => `<a href="#study-${p.slug}"><strong>${esc(p.title)}</strong></a>`).join("")}</div>
+  ${teach.length ? `<h2>Teachings</h2><div class="list">${teach.map(t => `<a href="#teaching-${t.id}"><strong>${esc(t.title)}</strong><small>${esc(t.passage)}, ${dateStr(t.published_at)}</small></a>`).join("")}</div>` : ""}`;
+}
+
+async function teaching(id){
+  const r = await q(`teachings?id=eq.${id}&status=eq.published&select=*`);
+  if(!r.length) return study();
+  const t = r[0]; const ps = await verses(t.passage);
+  return `<a href="#study" class="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>Study</a><h1>${esc(t.title)}</h1><div class="dim">${dateStr(t.published_at)}</div>${scriptureBlock(ps)}${await renderBody(t.body)}${t.media_url ? `<p><a href="${esc(safeUrl(t.media_url))}" target="_blank" rel="noopener">Listen or watch</a></p>` : ""}<p class="dim">A teaching from the editor of Lamps Trimmed. Test it against the Word.</p>${shareBtn(t.title, BASE + "#teaching-" + t.id)}`;
+}
+
+async function bible(bookId, chapter, verse){
+  const books = await getBooks();
+  bookId = +bookId || 40; chapter = +chapter || 24; verse = +verse || 0;
+  const b = books.find(x => x.id === bookId) || books[0];
+  const vs = await q(`verses?translation=eq.KJV&book_id=eq.${b.id}&chapter=eq.${chapter}&order=verse&select=verse,text`);
+  const chapters = Array.from({length:b.chapters},(_,i)=>i+1);
+  return `<h1>${esc(b.name)} ${chapter}</h1>
+  <form class="sel" onsubmit="return jumpRef(event)"><input name="ref" placeholder="Go to a reference, e.g. Luke 12:35" aria-label="Reference" style="flex:1"><button class="ghost" type="submit">Go</button></form>
+  <div class="sel"><select id="bsel" aria-label="Book">${books.map(x => `<option value="${x.id}" ${x.id===b.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select><select id="csel" aria-label="Chapter">${chapters.map(c => `<option ${c===chapter?"selected":""}>${c}</option>`).join("")}</select></div>
+  ${vs.map(v => `<div class="v ${v.verse===verse?"hl":""}" id="v${v.verse}"><b>${v.verse}</b><span>${esc(v.text)}</span></div>${wordNote(b.id, chapter, v.verse)}`).join("")}
+  <div class="sel" style="margin-top:22px">${chapter>1 ? `<button class="ghost" onclick="location.hash='#bible-${b.id}-${chapter-1}'">Chapter ${chapter-1}</button>` : ""}${chapter<b.chapters ? `<button class="ghost" onclick="location.hash='#bible-${b.id}-${chapter+1}'" style="margin-left:auto">Chapter ${chapter+1}</button>` : ""}</div>
+  <p class="dim">King James Version. Public domain. Stored once, locked, never edited in this app. <a href="#about-why-kjv">Why the KJV</a></p>`;
+}
+window.jumpRef = async (e) => { e.preventDefault(); await getBooks(); const p = parseRef(e.target.ref.value); if(p) location.hash = `#bible-${p.book.id}-${p.c1}-${p.v1}`; else alertInline(e.target, "Try the form Book Chapter:Verse, like John 3:16."); return false; };
+
+async function about(slug){
+  const pages = await q("pages?section=eq.about&order=position&select=slug,title,body");
+  if(slug){
+    const p = pages.find(x => x.slug === slug); if(!p) return about();
+    const extra = slug === "corrections" ? `<form onsubmit="return sendInbox(event,'correction')"><textarea name="body" rows="4" placeholder="What is wrong, and where can we check it?" required aria-label="Correction"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send to the editor</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>` : "";
+    return `<a href="#about" class="back"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4l-6 6 6 6"/></svg>About</a><h1>${esc(p.title)}</h1>${await renderBody(p.body)}${extra}`;
+  }
+  const [r, c1, c2, c3, sheep] = await Promise.all([verses("Revelation 22:20"), verses("Revelation 3:22"), verses("1 John 5:4"), verses("Matthew 24:13"), verses("John 10:27")]);
+  return `<h1>About</h1>
+  <div class="card"><div class="tag">Why Lamps Trimmed exists</div><p class="verse" style="margin-top:10px">${MEET1} ${MEET2}</p><p class="big" style="margin:10px 0 0">${PURPOSE}</p></div>
+  <p class="big">${ABOUT_US}</p>
+  ${scriptureBlock(sheep)}
+  <div class="list">${pages.map(p => `<a href="#about-${p.slug}"><strong>${esc(p.title)}</strong></a>`).join("")}<a href="#study-why-we-watch"><strong>Why we watch. Why we never set dates.</strong></a></div>
+  <h2>Ask the editor</h2><p class="muted">Questions come to the editor only. Nothing is posted publicly. Good questions may become a teaching.</p>
+  <form onsubmit="return sendInbox(event,'question')"><textarea name="body" rows="4" placeholder="Your question" required aria-label="Question"></textarea><input type="email" name="email" placeholder="Your email (optional)" aria-label="Email"><input class="hp" name="website" tabindex="-1" autocomplete="off"><button class="primary" type="submit">Send</button><p class="ok" data-ok hidden>Received. Thank you.</p></form>
+  <div style="margin-top:28px">${scriptureBlock(c1)}${scriptureBlock(c2)}${scriptureBlock(c3)}</div>
+  <div class="center" style="margin-top:20px">${scriptureBlock(r)}</div>`;
+}
+
+async function meet(){
+  const refs = ["Philippians 2:10-11","John 3:16","Jeremiah 29:13","Hebrews 11:6","Romans 3:23","Romans 6:23","Romans 5:8","1 Corinthians 15:3-4","Acts 3:19","Romans 10:9","Luke 9:23","Romans 8:13","2 Corinthians 12:9","2 Corinthians 5:17","Matthew 7:21","John 6:56","Revelation 21:7","John 6:37","2 Corinthians 6:2","Romans 1:16"];
+  const got = await Promise.all(refs.map(r => verses(r)));
+  const v = Object.fromEntries(refs.map((r, i) => [r, scriptureBlock(got[i])]));
+  const teach = async t => `<div class="block"><span class="tag">What we teach</span><p class="big">${await refLinkify(t)}</p></div>`;
+  return `<h1>Meet Jesus!</h1>
+  ${v["Philippians 2:10-11"]}
+  <p class="big">You will stand before Him! You can know Him today!</p>
+  <h2>God loves you, and longs for you to know Him closely!</h2>${v["John 3:16"]}
+  <p class="big">He made the first move. Now He calls you to answer. Seek Him and you will find Him! He makes Himself known to everyone who seeks Him with a whole heart!</p>
+  ${v["Jeremiah 29:13"]}${v["Hebrews 11:6"]}
+  <h2>Sin has separated every one of us from Him!</h2>${v["Romans 3:23"]}${v["Romans 6:23"]}
+  <h2>Jesus died for you!</h2>${v["Romans 5:8"]}
+  <h2>And He rose again!</h2>${v["1 Corinthians 15:3-4"]}
+  <h2>Turn from sin and give Him your life!</h2>${v["Acts 3:19"]}${v["Romans 10:9"]}
+  <h2>This is a whole life, not a moment!</h2>${v["Luke 9:23"]}
+  <h2>You do not do it in your own strength!</h2>${v["Romans 8:13"]}${v["2 Corinthians 12:9"]}
+  ${await teach("God's grace is more than pardon. It is His power in you, and that power is the Holy Spirit - the Bible calls Him \"the Spirit of grace\" (Hebrews 10:29). He is how you overcome!")}
+  ${v["2 Corinthians 5:17"]}
+  <h2>Make Him Lord, and live on Him!</h2>${v["Matthew 7:21"]}${v["John 6:56"]}
+  ${await teach("To eat and drink of Him is to take Him in as your very life - coming to Him, believing Him, and staying in Him every day. Jesus said so Himself: \"the words that I speak unto you, they are spirit, and they are life\" (John 6:63).")}
+  ${v["Revelation 21:7"]}
+  <h2>Talk to Him now!</h2>
+  <p class="big">There are no magic words. Tell Him the truth in your own words: that you have sinned, that you believe He died for you and rose again, that you are turning from your sin and giving Him your whole life.</p>
+  ${v["John 6:37"]}
+  <h2>Do not wait!</h2>${v["2 Corinthians 6:2"]}
+  <h2>What to do next!</h2>
+  <ul class="next">
+    <li>Read the Gospel of John. Start today!</li>
+    <li>Talk to Him every day!</li>
+    <li>Find a church that believes and teaches the Bible, and be baptized. Stay close to people who long for Jesus!</li>
+    <li>Do not be ashamed. Tell someone what you have done!</li>
+  </ul>
+  ${v["Romans 1:16"]}
+  <ul class="next"><li>Keep the fire burning. Share Him with everyone - by what you say and how you live!</li></ul>
+  <div class="cta"><a class="gold" href="#bible-43-1">Open the Gospel of John</a><a class="line" href="#about">Ask the editor</a></div>
+  ${shareBtn("Meet Jesus", BASE + "#meet")}`;
+}
+
+window.setTone = () => { const l = document.body.classList.toggle("light"); try{ localStorage.setItem("tone", l ? "light" : "dark"); }catch(e){} document.querySelector(".tone").textContent = l ? "Read on a dark page" : "Read on a light page"; };
+function heroCheck(){ const h = document.querySelector(".hero a.gold"); document.body.classList.toggle("athero", !!h && h.getBoundingClientRect().bottom > 72); }
+// ---------- router ----------
+let turn = 0;
+async function render(){
+  const mine = ++turn;
+  const h = (location.hash || "#home").slice(1);
+  const [view, ...rest] = h.split("-");
+  const main = document.getElementById("main");
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + view));
+  main.innerHTML = `<div class="empty">Loading</div>`;
+  document.getElementById("meetbtn").hidden = view === "meet";
+  const reading = ["study","teaching","bible"].includes(view);
+  let tone = "light"; try{ tone = localStorage.getItem("tone") || "light"; }catch(e){}
+  document.body.classList.toggle("light", reading && tone === "light");
+  onscroll = view === "home" || !view ? heroCheck : null; document.body.classList.toggle("athero", view === "home");
+  try{
+    let html;
+    if(view === "home") html = await home();
+    else if(view === "today") html = await today();
+    else if(view === "item") html = await itemPage(rest.join("-"));
+    else if(view === "watch") html = await watch(rest.join("-"));
+    else if(view === "study") html = await study(rest.join("-"));
+    else if(view === "teaching") html = await teaching(rest.join("-"));
+    else if(view === "bible") html = await bible(rest[0], rest[1], rest[2]);
+    else if(view === "about") html = await about(rest.join("-"));
+    else if(view === "meet") html = await meet();
+    else html = await home();
+    if(mine !== turn) return;
+    if(reading) html += `<button class="tone" onclick="setTone()">${tone === "light" ? "Read on a dark page" : "Read on a light page"}</button>`;
+    main.innerHTML = html + `<div class="foot">We watch the season. We never set dates.<br>Lamps Trimmed LLC, P.O. Box 734, Madison, MS 39110<br><a href="#about-privacy">Privacy</a></div>`;
+    const hl = main.querySelector(".v.hl"); if(hl) hl.scrollIntoView({block:"center"}); else window.scrollTo(0,0);
+    main.focus({preventScroll:true});
+    const bs = document.getElementById("bsel"), cs = document.getElementById("csel");
+    if(bs) bs.onchange = () => location.hash = `#bible-${bs.value}-1`;
+    if(cs) cs.onchange = () => location.hash = `#bible-${bs.value}-${cs.value}`;
+  }catch(e){
+    if(mine !== turn) return;
+    main.innerHTML = `<div class="empty">${esc(e.message || "Something did not load.")} <br><button class="ghost" onclick="render()" style="margin-top:12px">Try again</button></div>`;
+  }
+}
+(async () => {
+  try{
+    const rows = await q("settings?select=key,value");
+    SETTINGS = Object.fromEntries(rows.map(r => [r.key, r.value]));
+    if(s("test_mode") === "true") document.getElementById("testbadge").hidden = false;
+  }catch(e){ document.getElementById("main").innerHTML = `<div class="empty">We could not reach the database just now. <br><button class="ghost" onclick="location.reload()" style="margin-top:12px">Try again</button></div>`; return; }
+  window.addEventListener("hashchange", render);
+  render();
+})();
+</script>
+</body>
+</html>
