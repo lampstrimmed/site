@@ -261,6 +261,7 @@ async function refLinkify(text){
   const re = new RegExp(`\\b(${names})\\s(\\d+)(?::(\\d+)(?:-\\d+(?::\\d+)?)?)?`, "g");
   return esc(text).replace(re, (m, bn, ch, vs) => { const b = BOOKS_CACHE.list.find(x => x.name === bn); return b ? `<a href="#bible-${b.id}-${ch}-${vs||1}">${m}</a>` : m; });
 }
+const paras = async text => (await Promise.all(text.split("\n").filter(x => x.trim()).map(async x => `<p>${await refLinkify(x)}</p>`))).join("");
 async function renderBody(body){
   const parts = body.trim().split(/\n\s*\n/);
   const out = [];
@@ -377,10 +378,13 @@ async function watch(id){
     <h1>${esc(t.label)}</h1>
     ${t.kind === "study" ? `<p class="dim">For study only.</p>` : ""}
     ${blocks.join("")}
-    <div class="block"><span class="tag">In context</span><p>${await refLinkify(t.context_note)}</p></div>
+    <div class="block"><span class="tag">In context</span>${await paras(t.context_note)}</div>
     ${t.kind === "watch" ? `<div class="block"><span class="tag">What counts</span><p>${await refLinkify(t.what_counts)}</p></div>` : `<div class="block"><span class="tag">For study</span><p>${await refLinkify(t.what_counts)}</p></div>`}
-    <div class="block"><span class="tag">What does not</span><p>${await refLinkify(t.what_does_not)}</p></div>
-    ${t.stated_position ? `<div class="block position"><span class="tag">What we teach</span><p>${await refLinkify(t.stated_position)}</p></div>` : ""}
+    ${t.record ? `<div class="block"><span class="tag">What the record shows</span><ol>${(await Promise.all(t.record.split("\n").map(async x => `<li>${await refLinkify(x)}</li>`))).join("")}</ol></div>` : ""}
+    <div class="block"><span class="tag">What does not count</span><p>${await refLinkify(t.what_does_not)}</p></div>
+    ${t.stated_position ? `<div class="block position"><span class="tag">What we teach</span>${await paras(t.stated_position)}</div>` : ""}
+    ${t.closing_verse ? scriptureBlock(await verses(t.closing_verse)) : ""}
+    ${t.record_sources ? `<h3>Sources</h3>${t.record_sources.split("\n").map(x => { const [n,u] = x.split(" | "); return `<p class="src"><a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a></p>`; }).join("")}` : ""}
     ${t.study_page ? `<div class="card"><div class="tag">Study notes</div><p style="margin:6px 0 0">${await refLinkify(t.study_page)}</p></div>` : ""}
     ${t.card_line ? `<p class="dim">${esc(t.card_line)}</p>` : ""}
     <h2>What has been logged</h2>
